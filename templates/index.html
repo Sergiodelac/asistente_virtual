@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistente Virtual - Buscador de Archivos y Carpetas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Asistente Virtual - Buscador</h1>
+            <p>Encuentra archivos y carpetas en tu computadora al instante</p>
+        </header>
+
+        <div class="search-section">
+            <div class="input-group">
+                <input type="text" id="queryInput" 
+                       placeholder="Ej: 'proyectos', 'documento.pdf', 'fotos'..." 
+                       autocomplete="off" />
+                <button id="searchBtn">🔍 Buscar</button>
+                <button id="reindexBtn">🔄 Reindexar</button>
+            </div>
+            
+            <div class="filter-group">
+                <label>Filtrar por tipo:</label>
+                <select id="typeFilter">
+                    <option value="both">Todos</option>
+                    <option value="file">Solo archivos</option>
+                    <option value="folder">Solo carpetas</option>
+                </select>
+                
+                <label>Extensión:</label>
+                <input type="text" id="extensionFilter" placeholder="pdf, jpg, etc" style="width: 80px;">
+                
+                <button id="advancedSearchBtn">🎯 Búsqueda Avanzada</button>
+            </div>
+            
+            <div class="search-tips">
+                <small>💡 Tip: Usa los filtros para buscar solo archivos o solo carpetas</small>
+            </div>
+        </div>
+
+       <!-- <div class="ai-section">
+    <div class="ai-tabs">
+        <button class="tab-button active" onclick="switchTab('deepseek')">🤖 DeepSeek</button>
+        <button class="tab-button" onclick="switchTab('content')">🔍 Buscar en Contenido</button>
+    </div>
+
+    
+    <div id="deepseek-tab" class="tab-content" style="display: block;">
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        ¡Hola! Soy DeepSeek. Puedo ayudarte con preguntas generales 
+                        y tareas relacionadas con tu sistema. ¿En qué puedo ayudarte?
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Escribe tu pregunta para DeepSeek..." />
+                <button onclick="sendChatMessage()">📤 Enviar</button>
+            </div>
+        </div>
+    </div>
+
+   
+    <div id="content-tab" class="tab-content" style="display: none;">
+        <div class="content-search">
+            <div class="input-group">
+                <input type="text" id="contentSearchInput" 
+                       placeholder="Buscar texto dentro de archivos (PDF, Word, texto, etc.)..." />
+                <button onclick="searchContent()">🔍 Buscar en Contenido</button>
+                <button onclick="reindexContent()">📄 Reindexar Contenido</button>
+            </div>
+            <div class="search-info">
+                <small>💡 Busca en el contenido de PDF, Word, archivos de texto, código, etc.</small>
+            </div>
+        </div>
+        <div id="contentResults" class="content-results">
+            <div class="welcome-message">
+                <p>Ingresa un término de búsqueda para encontrar texto dentro de archivos.</p>
+            </div>
+        </div>
+    </div>
+</div> -->
+        <div class="results-section">
+            <h3>
+                <span id="resultsTitle">Resultados de Búsqueda</span>
+                <span id="resultsCount" class="results-count"></span>
+            </h3>
+            <div id="results" class="results-container">
+                <div class="welcome-message">
+                    <h4>👋 ¡Bienvenido al Asistente Virtual!</h4>
+                    <p>Busca archivos y carpetas por nombre. Usa los filtros para refinar tu búsqueda.</p>
+                    <div class="feature-list">
+                        <div class="feature">🔍 Búsqueda de archivos Y carpetas</div>
+                        <div class="feature">📁 Abre archivos y navega por carpetas</div>
+                        <div class="feature">🎯 Filtros por tipo y extensión</div>
+                        <div class="feature">🤖 Integración con DeepSeek AI</div>
+                        <div class="feature">🔎 Búsqueda en contenido de archivos</div>
+                        <div class="feature">⚡ Funciona completamente local</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="system-info">
+            <h3>📊 Información del Sistema</h3>
+            <div id="systemInfo" class="info-container">
+                <div class="loading">Cargando información del sistema...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+
+</html>
